@@ -151,7 +151,8 @@ jobs:
           -e app_host_port=5000
           -e ansible_host="$VM_SSH_HOST"
           -e ansible_port="$VM_SSH_PORT"
-          -e 'ansible_ssh_common_args=-oHostKeyAlias=[127.0.0.1]:2222'
+          -e 'ansible_ssh_common_args=-oHostKeyAlias=[127.0.0.1]:2222 -oControlMaster=no -oControlPersist=no'
+          -e ansible_ssh_retries=2
       - name: Check through Nginx
         run: |
           set -euo pipefail
