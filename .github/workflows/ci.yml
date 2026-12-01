@@ -119,6 +119,7 @@ jobs:
     env:
       VM_SSH_HOST: 172.28.32.1
       VM_SSH_PORT: 2225
+      ANSIBLE_PIPELINING: "False"
     steps:
       - name: Checkout
         uses: actions/checkout@v7
