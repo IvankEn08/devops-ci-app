@@ -11,6 +11,7 @@
     tag: "{{ app_tag }}"
     source: pull
     state: present
+  when: app_pull_image | default(true)
 - name: Run application container
   community.docker.docker_container:
     name: "{{ app_container_name }}"

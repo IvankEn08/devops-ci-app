@@ -6,6 +6,7 @@
     - role: app
       vars:
         app_manage_docker_membership: false
+        app_pull_image: false
   tasks:
     - name: Check the application through Nginx
       ansible.builtin.uri:
